@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: smartdesk-server-java
+  profiles:
+    # 本地覆盖配置（application-local.yml 已加入 .gitignore）
+    include: local
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      timeout: 1s
+      connect-timeout: 1s
+  web:
+    resources:
+      static-locations: file:../web/,file:./web/,classpath:/static/
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 2MB
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:smartdesk}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: ${DB_USER:smartdesk_app}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+smartdesk:
+  jwt:
+    # 请在 application-local.yml 或环境变量 JWT_SECRET 中设置至少 32 字节的密钥
+    secret: ${JWT_SECRET:}
+    expiration-seconds: 86400
+  ai:
+    # 锁定本机 Python AI 服务端口 8100（供模块 5 编排层使用）
+    base-url: ${AI_SERVICE_URL:http://127.0.0.1:8100}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
+    connect-timeout-seconds: ${AI_CONNECT_TIMEOUT_SECONDS:5}
+  kb:
+    storage-dir: ${KB_DIR:../docs/kb}
+    max-file-bytes: 1048576
+  sla:
+    rules:
+      URGENT:
+        response-minutes: 30
+        resolve-minutes: 240
+      HIGH:
+        response-minutes: 60
+        resolve-minutes: 480
+      MEDIUM:
+        response-minutes: 240
+        resolve-minutes: 1440
+      LOW:
+        response-minutes: 480
+        resolve-minutes: 2880

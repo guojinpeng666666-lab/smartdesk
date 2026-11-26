@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartdesk.mapper.AiCallLogMapper">
+
+    <insert id="insert" parameterType="com.smartdesk.model.AiCallLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO ai_call_log (
+            user_id, username, call_type, question, answer_summary, model, latency_ms, refused, success, error_message
+        )
+        VALUES (
+            #{userId}, #{username}, #{callType}, #{question}, #{answerSummary}, #{model}, #{latencyMs}, #{refused}, #{success}, #{errorMessage}
+        )
+    </insert>
+
+    <select id="findRecent" resultType="com.smartdesk.model.AiCallLog">
+        SELECT id, user_id, username, call_type, question, answer_summary, model, latency_ms,
+               refused, success, error_message, created_at
+        FROM ai_call_log
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

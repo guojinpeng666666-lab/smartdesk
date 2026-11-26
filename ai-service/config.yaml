@@ -1,0 +1,30 @@
+# SmartDesk AI 服务配置
+embedding:
+  provider: local
+  model: BAAI/bge-small-zh-v1.5
+  query_instruction: "为这个句子生成表示以用于检索相关文章："
+  normalize: true
+
+llm:
+  base_url: "http://127.0.0.1:3425/v1"
+  model: "amd-tokenlab/DeepSeek-V4-Flash"
+  api_key_env: "AI_GATEWAY_API_KEY"
+  fallback_api_key_env: "MAGPIE_API_KEY"
+  timeout_seconds: 120
+  max_tokens: 1024
+
+chroma:
+  persist_dir: "chroma_db"
+  collection_name: "smartdesk_kb"
+
+kb:
+  docs_dir: "../docs/kb"
+
+chunk:
+  target_min: 400
+  target_max: 600
+  overlap: 50
+
+retrieval:
+  top_k: 4
+  similarity_threshold: 0.35

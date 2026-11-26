@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartdesk.mapper.UserMapper">
+
+    <sql id="UserColumns">
+        id, username, password_hash, role, department, status, created_at, updated_at
+    </sql>
+
+    <select id="findByUsername" resultType="com.smartdesk.model.SysUser">
+        SELECT <include refid="UserColumns"/>
+        FROM sys_user
+        WHERE username = #{username}
+    </select>
+
+    <select id="findById" resultType="com.smartdesk.model.SysUser">
+        SELECT <include refid="UserColumns"/>
+        FROM sys_user
+        WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultType="com.smartdesk.model.SysUser">
+        SELECT <include refid="UserColumns"/>
+        FROM sys_user
+        ORDER BY id ASC
+    </select>
+
+    <insert id="insert" parameterType="com.smartdesk.model.SysUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_user (username, password_hash, role, department, status)
+        VALUES (#{username}, #{passwordHash}, #{role}, #{department}, #{status})
+    </insert>
+
+</mapper>

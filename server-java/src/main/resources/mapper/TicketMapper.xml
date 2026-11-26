@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartdesk.mapper.TicketMapper">
+
+    <sql id="TicketJoinSelect">
+        SELECT t.id,
+               t.title,
+               t.description,
+               t.category,
+               t.priority,
+               t.status,
+               t.creator_id,
+               c.username AS creator_username,
+               t.assignee_id,
+               a.username AS assignee_username,
+               t.suggested_category,
+               t.suggested_priority,
+               t.suggested_assignee_role,
+               t.triage_summary,
+               t.triage_reason,
+               t.response_due_at,
+               t.resolve_due_at,
+               t.first_response_at,
+               t.created_at,
+               t.updated_at
+        FROM ticket t
+        LEFT JOIN sys_user c ON t.creator_id = c.id
+        LEFT JOIN sys_user a ON t.assignee_id = a.id
+    </sql>
+
+    <insert id="insert" parameterType="com.smartdesk.model.Ticket" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO ticket (title, description, category, priority, status, creator_id, assignee_id, response_due_at, resolve_due_at, created_at)
+        VALUES (#{title}, #{description}, #{category}, #{priority}, #{status}, #{creatorId}, #{assigneeId}, #{responseDueAt}, #{resolveDueAt}, COALESCE(#{createdAt}, CURRENT_TIMESTAMP))
+    </insert>
+
+    <select id="findById" resultType="com.smartdesk.model.Ticket">
+        <include refid="TicketJoinSelect"/>
+        WHERE t.id = #{id}
+    </select>
+
+    <select id="findList" resultType="com.smartdesk.model.Ticket">
+        <include refid="TicketJoinSelect"/>
+        <where>
+            <if test="creatorId != null">
+                AND t.creator_id = #{creatorId}
+            </if>
+            <if test="status != null">
+                AND t.status = #{status}
+            </if>
+        </where>
+        ORDER BY t.id DESC
+    </select>
+
+    <update id="updateAssignee">
+        UPDATE ticket
+        SET assignee_id = #{assigneeId}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE ticket
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <update id="recordFirstResponseIfAbsent">
+        UPDATE ticket
+        SET first_response_at = COALESCE(first_response_at, #{firstResponseAt})
+        WHERE id = #{id}
+          AND first_response_at IS NULL
+    </update>
+
+    <update id="updateTriageSuggestion">
+        UPDATE ticket
+        SET suggested_category = #{suggestedCategory},
+            suggested_priority = #{suggestedPriority},
+            suggested_assignee_role = #{suggestedAssigneeRole},
+            triage_summary = #{triageSummary},
+            triage_reason = #{triageReason}
+        WHERE id = #{id}
+    </update>
+
+    <update id="applyTriage">
+        UPDATE ticket
+        SET category = #{category},
+            priority = #{priority},
+            assignee_id = #{assigneeId}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

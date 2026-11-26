@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartdesk.mapper.AuditLogMapper">
+
+    <insert id="insert" parameterType="com.smartdesk.model.AuditLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO audit_log (
+            target_type, target_id, action, operator_id, operator_username, from_status, to_status, detail
+        )
+        VALUES (
+            #{targetType}, #{targetId}, #{action}, #{operatorId}, #{operatorUsername}, #{fromStatus}, #{toStatus}, #{detail}
+        )
+    </insert>
+
+    <select id="findByTarget" resultType="com.smartdesk.model.AuditLog">
+        SELECT id, target_type, target_id, action, operator_id, operator_username,
+               from_status, to_status, detail, created_at
+        FROM audit_log
+        WHERE target_type = #{targetType}
+          AND target_id = #{targetId}
+        ORDER BY id ASC
+    </select>
+
+</mapper>

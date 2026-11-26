@@ -1,0 +1,100 @@
+[
+  {
+    "id": "T01",
+    "boundary": false,
+    "title": "SSL VPN 连接卡在 98% 无法完成",
+    "description": "居家办公启动公司 SSL VPN 客户端，输入账号和验证码后进度条一直卡在 98%，随后提示分配 IP 失败。",
+    "expected_category": "VPN",
+    "expected_priority": "HIGH"
+  },
+  {
+    "id": "T02",
+    "boundary": false,
+    "title": "全区 SSL VPN 网关返回 502 错误",
+    "description": "上海研发中心二十余名同事同时反馈连接 vpn.corp.example.com 443 端口返回 502，远程开发和发布已大面积中断。",
+    "expected_category": "VPN",
+    "expected_priority": "URGENT"
+  },
+  {
+    "id": "T03",
+    "boundary": false,
+    "title": "工位有线网络插上网线仍无法访问任何网站",
+    "description": "三楼研发区工位台式机插入网线后显示网络已连接但无法获取有效网关，内网 GitLab 和外网均无法打开。",
+    "expected_category": "NETWORK",
+    "expected_priority": "HIGH"
+  },
+  {
+    "id": "T04",
+    "boundary": false,
+    "title": "办公区 Wi-Fi 802.1X 偶发断流需重连",
+    "description": "笔记本连接公司 Wi-Fi 每隔半小时会断开几秒钟，重新点击连接后可临时恢复，插网线可暂时绕过。",
+    "expected_category": "NETWORK",
+    "expected_priority": "MEDIUM"
+  },
+  {
+    "id": "T05",
+    "boundary": false,
+    "title": "域账号密码输错多次被锁定无法登录",
+    "description": "早上修改密码后多端自动重试导致域账号被 AD 锁定，目前电脑开机和公司邮箱均无法登录，完全无法开展工作。",
+    "expected_category": "ACCOUNT",
+    "expected_priority": "HIGH"
+  },
+  {
+    "id": "T06",
+    "boundary": false,
+    "title": "新员工申请开通部门共享文件夹只读权限",
+    "description": "本周新入职市场部，需按流程开通 \\\\fs01\\marketing_public 共享目录的只读访问权限，下周开始使用。",
+    "expected_category": "ACCOUNT",
+    "expected_priority": "LOW"
+  },
+  {
+    "id": "T07",
+    "boundary": false,
+    "title": "Outlook 客户端 OST 同步报错无法收发新邮件",
+    "description": "本地 Outlook 桌面端底部一直提示 OST 数据文件同步错误，网页版邮箱可以正常收发邮件，客户端重启无效。",
+    "expected_category": "SOFTWARE",
+    "expected_priority": "MEDIUM"
+  },
+  {
+    "id": "T08",
+    "boundary": false,
+    "title": "Office 365 弹出未激活警告无法编辑文档",
+    "description": "电脑上的 Word 和 Excel 打开后顶部提示产品未激活，仅支持只读查看，可用网页版文档暂时代替编辑。",
+    "expected_category": "SOFTWARE",
+    "expected_priority": "MEDIUM"
+  },
+  {
+    "id": "T09",
+    "boundary": false,
+    "title": "工作笔记本开机蓝屏且散热风扇异响严重",
+    "description": "今早按下电源键后屏幕出现蓝屏报错并反复自动重启，机身底部风扇发出明显咔哒异响，完全无法进入桌面。",
+    "expected_category": "HARDWARE",
+    "expected_priority": "HIGH"
+  },
+  {
+    "id": "T10",
+    "boundary": false,
+    "title": "办公椅升降气杆失效及茶水间饮水机漏水",
+    "description": "四楼东侧工位办公椅无法固定高度，旁边茶水间直饮机底部持续渗水，请联系物业或行政人员安排维修。",
+    "expected_category": "OTHER",
+    "expected_priority": "LOW"
+  },
+  {
+    "id": "T11",
+    "boundary": true,
+    "boundary_note": "标题含糊（看似应用打不开，实则公司出口 DNS 解析故障；模块 6.5 按升级规则将期望优先级调整为 HIGH）",
+    "title": "电脑打不开公司内部系统",
+    "description": "浏览器打开报销系统和 OA 一直转圈超时，同事同一内网也会超时，但切到手机热点马上就能打开，怀疑是公司内网 DNS 解析故障。",
+    "expected_category": "NETWORK",
+    "expected_priority": "HIGH"
+  },
+  {
+    "id": "T12",
+    "boundary": true,
+    "boundary_note": "跨分类混淆（看似软件报错 403，实则账号权限缺失）",
+    "title": "ERP 软件登录后提示 403 报错",
+    "description": "其他同事使用同一版本的 ERP 均可正常审批单据，仅我个人账号登录后访问财务报表模块提示 403 Forbidden 无权限，请核查账号角色授权。",
+    "expected_category": "ACCOUNT",
+    "expected_priority": "MEDIUM"
+  }
+]

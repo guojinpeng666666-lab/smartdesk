@@ -1,0 +1,25 @@
+spring:
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6399
+      timeout: 300ms
+      connect-timeout: 300ms
+  datasource:
+    url: jdbc:h2:mem:smartdesk_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+smartdesk:
+  jwt:
+    # 仅用于自动化测试的测试密钥
+    secret: test-only-jwt-secret-key-at-least-32-bytes-long
+    expiration-seconds: 3600
+  kb:
+    storage-dir: target/test-kb
+    max-file-bytes: 1048576

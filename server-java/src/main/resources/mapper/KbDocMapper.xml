@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartdesk.mapper.KbDocMapper">
+
+    <sql id="KbDocJoinSelect">
+        SELECT d.id,
+               d.title,
+               d.category,
+               d.file_path,
+               d.version,
+               d.status,
+               d.updated_by,
+               u.username AS updated_by_username,
+               d.created_at,
+               d.updated_at
+        FROM kb_doc d
+        LEFT JOIN sys_user u ON d.updated_by = u.id
+    </sql>
+
+    <insert id="insert" parameterType="com.smartdesk.model.KbDoc" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO kb_doc (title, category, file_path, version, status, updated_by)
+        VALUES (#{title}, #{category}, #{filePath}, #{version}, #{status}, #{updatedBy})
+    </insert>
+
+    <select id="findById" resultType="com.smartdesk.model.KbDoc">
+        <include refid="KbDocJoinSelect"/>
+        WHERE d.id = #{id}
+    </select>
+
+    <select id="findList" resultType="com.smartdesk.model.KbDoc">
+        <include refid="KbDocJoinSelect"/>
+        <where>
+            <if test="status != null">
+                AND d.status = #{status}
+            </if>
+        </where>
+        ORDER BY d.id DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE kb_doc
+        SET status = #{status},
+            updated_by = #{updatedBy}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

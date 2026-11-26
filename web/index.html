@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartDesk 企业 IT 智能服务台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">SD</span>
+      <div>
+        <div class="brand-title">SmartDesk 企业 IT 智能服务台</div>
+        <div class="brand-sub">P0 企业骨架 · 知识问答与工单流转</div>
+      </div>
+    </div>
+    <div id="user-bar" class="user-bar hidden">
+      <span id="user-badge" class="badge"></span>
+      <button id="logout-btn" class="btn btn-ghost" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 登录视图 -->
+    <section id="login-view" class="card login-card">
+      <h1>账号登录</h1>
+      <p class="muted">请使用企业内部账号登录 SmartDesk（仅调用后端 REST 接口）。</p>
+      <form id="login-form" class="form-stack">
+        <label>
+          用户名
+          <input id="login-username" type="text" placeholder="例如 employee1" required />
+        </label>
+        <label>
+          密码
+          <input id="login-password" type="password" placeholder="请输入密码" required />
+        </label>
+        <button id="login-submit" class="btn btn-primary" type="submit">登录</button>
+        <div id="login-error" class="alert alert-error hidden"></div>
+      </form>
+    </section>
+
+    <!-- 已登录工作台 -->
+    <section id="app-view" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="ask" type="button">智能问答</button>
+        <button class="tab" data-tab="create-ticket" type="button">提交工单</button>
+        <button class="tab" data-tab="tickets" type="button">我的工单</button>
+      </nav>
+
+      <!-- 提问页 -->
+      <section id="tab-ask" class="card">
+        <h2>IT 知识库智能问答</h2>
+        <p class="muted">基于已上线 IT SOP 文档检索并生成带引用的排查建议；无依据时自动拒答，可一键转交工单。</p>
+        <form id="ask-form" class="form-stack">
+          <textarea id="ask-input" rows="3" placeholder="请输入你的 IT 问题，例如：SSL VPN 客户端连接报错怎么排查？" required></textarea>
+          <div class="row-actions">
+            <button id="ask-submit" class="btn btn-primary" type="submit">发送提问</button>
+            <span id="ask-hint" class="muted"></span>
+          </div>
+        </form>
+
+        <div id="ask-loading" class="loading-box hidden">
+          <div class="spinner"></div>
+          <div>
+            <div class="loading-title">正在检索知识库并生成回答，请稍候…</div>
+            <div id="ask-timer" class="muted">首次生成约需 20~40 秒，已等待 0 秒</div>
+          </div>
+        </div>
+
+        <div id="ask-result" class="hidden"></div>
+      </section>
+
+      <!-- 提单页 -->
+      <section id="tab-create-ticket" class="card hidden">
+        <h2>提交 IT 支持工单</h2>
+        <form id="ticket-form" class="form-stack">
+          <label>
+            工单标题
+            <input id="ticket-title" type="text" maxlength="200" placeholder="简要描述遇到的问题" required />
+          </label>
+          <div class="grid-2">
+            <label>
+              分类
+              <select id="ticket-category">
+                <option value="VPN">VPN</option>
+                <option value="NETWORK">NETWORK</option>
+                <option value="ACCOUNT">ACCOUNT</option>
+                <option value="SOFTWARE">SOFTWARE</option>
+                <option value="HARDWARE">HARDWARE</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+            </label>
+            <label>
+              优先级
+              <select id="ticket-priority">
+                <option value="LOW">LOW</option>
+                <option value="MEDIUM" selected>MEDIUM</option>
+                <option value="HIGH">HIGH</option>
+                <option value="URGENT">URGENT</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            详细描述
+            <textarea id="ticket-desc" rows="4" placeholder="请描述报错信息、发生时间和影响范围" required></textarea>
+          </label>
+          <div class="row-actions">
+            <button id="ticket-submit" class="btn btn-primary" type="submit">提交工单</button>
+            <span id="ticket-msg" class="muted"></span>
+          </div>
+          <div id="ticket-error" class="alert alert-error hidden"></div>
+        </form>
+      </section>
+
+      <!-- 工单列表页 -->
+      <section id="tab-tickets" class="card hidden">
+        <div class="list-header">
+          <h2>工单列表</h2>
+          <div class="row-actions">
+            <label class="inline-check">
+              <input id="filter-sla-breached" type="checkbox" />
+              <span>仅看 SLA 超期</span>
+            </label>
+            <button id="refresh-tickets" class="btn btn-ghost" type="button">刷新列表</button>
+          </div>
+        </div>
+        <div id="tickets-empty" class="muted hidden">暂无工单记录。</div>
+        <table id="tickets-table" class="table hidden">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>标题</th>
+              <th>分类</th>
+              <th>优先级</th>
+              <th>状态</th>
+              <th>SLA 状态</th>
+              <th>处理人</th>
+              <th>更新时间</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-tbody"></tbody>
+        </table>
+        <div id="ticket-detail-box" class="detail-box hidden"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
