@@ -1,5 +1,7 @@
 # SmartDesk 企业 IT 智能服务台（P0）
 
+[![CI](https://github.com/guojinpeng666666-lab/smartdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/guojinpeng666666-lab/smartdesk/actions/workflows/ci.yml)
+
 双工程架构的企业 IT 智能服务台：**Java 业务服务（Spring Boot 3.5.x）+ Python AI 服务（FastAPI）+ 原生静态前端**。
 
 ## 架构图
