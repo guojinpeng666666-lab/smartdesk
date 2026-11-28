@@ -43,7 +43,7 @@ smartdesk:
   ai:
     # 锁定本机 Python AI 服务端口 8100（供模块 5 编排层使用）
     base-url: ${AI_SERVICE_URL:http://127.0.0.1:8100}
-    timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:120}
     connect-timeout-seconds: ${AI_CONNECT_TIMEOUT_SECONDS:5}
   kb:
     storage-dir: ${KB_DIR:../docs/kb}
